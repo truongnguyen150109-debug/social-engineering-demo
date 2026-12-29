@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Social Engineering: Interactive Cyber Safety Demonstration</title>
+<style>
+:root{--bg:#080e1e;--panel:#11172a;--panel2:#191f35;--line:#2b344d;--blue:#35bafa;--text:#f3f6fc;--muted:#b8c3d7;--green:#10d6a0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+.wrap{max-width:1220px;margin:auto;padding:28px 22px 45px}
+h1{font-size:clamp(27px,3vw,38px);margin:0 0 8px;line-height:1.2}h2{font-size:26px;margin:0 0 16px}h3{font-size:17px;margin:0 0 8px}
+p{color:var(--muted);line-height:1.55;margin:7px 0}.subtitle{font-size:17px;margin-bottom:20px}
+.notice{background:#131a31;border-left:5px solid var(--blue);padding:15px 18px;border-radius:9px;margin:20px 0 24px;color:#e6ebf5;line-height:1.5}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:20px}
+.tab{min-height:76px;text-align:left;background:#151a2c;color:#e9edf7;border:1px solid #30374c;border-radius:12px;padding:12px;cursor:pointer}
+.tab strong{display:block;font-size:14px;margin-bottom:3px}.tab span{font-size:12px;color:#b6c0d2}.tab.active{background:#15304e;border-color:var(--blue);box-shadow:inset 0 0 0 1px #35bafa}
+.layout{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(300px,1fr);gap:18px}
+.card{background:var(--panel);border:1px solid #2b344b;border-radius:16px;padding:20px;min-width:0}
+.stage-desc{font-size:16px;margin:18px 0 22px}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:20px 0}
+.tile{background:#171d32;border:1px solid #262e45;border-radius:12px;padding:13px;min-height:150px}
+.tile .ico{font-size:25px;margin-bottom:10px}.tile p{font-size:13px;line-height:1.45}
+.callout{background:#10182a;border:1px solid #30394f;border-radius:11px;padding:16px;margin-top:18px}
+.actions{display:flex;gap:10px;margin-top:17px;flex-wrap:wrap}
+button{font:inherit;cursor:pointer}.btn{background:#29aef0;color:#061321;border:0;border-radius:8px;padding:11px 17px;font-weight:bold}.btn.secondary{background:#364258;color:#fff}
+.side h2{font-size:24px}.metric{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:17px 0}
+.metricbox{background:#1a2036;border:1px solid #303750;border-radius:11px;padding:13px}.metricbox small{color:#aab6ca;display:block;font-size:11px}.metricbox b{font-size:27px;display:block;margin:4px 0}
+.bar{height:11px;background:#2b334a;border-radius:20px;overflow:hidden;margin:15px 0}.bar span{display:block;width:40%;height:100%;background:var(--green);transition:width .25s}
+.sidebox{background:#10182a;border:1px solid #30394f;border-radius:11px;padding:15px;margin-top:14px}.sidebox li{margin:6px 0;color:#d5deed;line-height:1.4;font-size:14px}
+.choice{display:block;width:100%;text-align:left;color:#eaf1fb;background:#171f35;border:1px solid #35405a;border-radius:9px;padding:12px;margin:8px 0;line-height:1.45}
+.choice:hover{border-color:var(--blue)}.feedback{padding:12px;background:#123b37;border:1px solid #258a72;color:#c5ffec;border-radius:9px;margin-top:11px;line-height:1.5;font-size:14px}.feedback.bad{background:#402829;border-color:#a45656;color:#ffd5d5}
+.quizhead{display:flex;justify-content:space-between;color:#b9c5d8;font-size:13px;margin:15px 0 8px}.progress{height:7px;background:#29334a;border-radius:8px;overflow:hidden}.progress span{display:block;height:100%;background:var(--blue);width:0}
+.warnlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.warn{background:#171d32;border:1px solid #2d3650;border-radius:9px;padding:12px}.warn b{color:#75ceff;font-size:14px}.warn p{font-size:13px}
+footer{text-align:center;color:#91a1bb;padding:24px;font-size:12px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.wrap{padding:18px 12px 30px}.tabs{grid-template-columns:1fr 1fr}.tiles,.warnlist{grid-template-columns:1fr}.card{padding:15px}}
+</style></head>
+<body><main class="wrap">
+<header>
+<h1>Social Engineering: Interactive Cyber Safety Demonstration</h1>
+<p class="subtitle">A safe classroom simulation showing how criminals exploit human trust, emotions, authority and urgency in university environments.</p>
+<div class="notice"><b>Educational simulation:</b> This demonstration uses a fictional university support scenario. It contains no real deceptive message, credential collection, malicious code, exploits or instructions for manipulating people.</div>
+</header>
+<nav class="tabs" aria-label="Learning stages">
+<button class="tab active" data-stage="0"><strong>1. Definition</strong><span>Understanding the threat</span></button>
+<button class="tab" data-stage="1"><strong>2. Human Factors</strong><span>Trust and urgency</span></button>
+<button class="tab" data-stage="2"><strong>3. Simulation</strong><span>Student support scenario</span></button>
+<button class="tab" data-stage="3"><strong>4. Warning Signs</strong><span>Recognise red flags</span></button>
+<button class="tab" data-stage="4"><strong>5. Impacts</strong><span>Possible consequences</span></button>
+</nav>
+<div class="layout">
+<section class="card">
+<div id="stageContent"></div>
+<div class="actions"><button class="btn secondary" id="prev">← Previous</button><button class="btn" id="next">Next Stage →</button></div>
+</section>
+<aside class="card side">
+<h2>Student Safety Monitor</h2>
+<div class="metric">
+<div class="metricbox"><small>LEARNING PROGRESS</small><b id="progressLabel">1 / 5</b><span style="font-size:12px;color:#b8c3d7">Stages explored</span></div>
+<div class="metricbox"><small>SAFEST RESPONSE</small><b style="color:#10d6a0">VERIFY</b><span style="font-size:12px;color:#b8c3d7">Use official channels</span></div>
+</div>
+<p>Cybersecurity awareness helps protect student accounts, personal information and university services.</p>
+<div class="bar"><span id="barFill"></span></div>
+<div class="sidebox"><h3>Why social engineering matters</h3><ul><li>It exploits human behaviour, not only technical weaknesses.</li><li>It can expose personal and institutional information.</li><li>It may lead to financial, privacy and identity harms.</li><li>Pausing and verifying can prevent unsafe decisions.</li></ul></div>
+<div class="sidebox"><h3>Key safety principle</h3><p><b style="color:#65c5ff">STOP</b> when pressured. <b style="color:#65c5ff">CHECK</b> the source. <b style="color:#65c5ff">REPORT</b> suspicious activity.</p></div>
+</aside>
+</div>
+<section class="card" id="quiz" style="margin-top:18px">
+<div class="eyebrow" style="color:#65c5ff;font-size:11px;letter-spacing:1.5px;font-weight:bold">KNOWLEDGE CHECK</div>
+<h2 style="margin-top:8px">Test Your Cyber Safety Knowledge</h2><p>Answer five questions and read the explanation after each choice.</p>
+<div class="quizhead"><span id="qCount">QUESTION 1 OF 5</span><b id="qScore">SCORE: 0 / 5</b></div><div class="progress"><span id="qProgress"></span></div>
+<h3 id="qQuestion" style="margin-top:18px">What is the main purpose of social engineering?</h3><div id="qOptions"></div><div id="qFeedback" aria-live="polite"></div><button class="btn" id="qNext" disabled style="opacity:.45;margin-top:12px">Next Question →</button>
+<div id="qDone" hidden class="callout"><h3>Knowledge check completed!</h3><div id="qFinal" style="font-size:28px;color:#65c5ff;font-weight:bold"></div><p id="qMessage"></p><button class="btn" id="qAgain">Try Again</button></div>
+</section>
+<section class="card" style="margin-top:18px">
+<div class="eyebrow" style="color:#65c5ff;font-size:11px;letter-spacing:1.5px;font-weight:bold">FINAL TAKEAWAYS</div><h2 style="margin-top:8px">Think. Verify. Protect.</h2>
+<div class="tiles"><div class="tile"><div class="ico">🧠</div><h3>Think</h3><p>Recognise emotional pressure and suspicious requests.</p></div><div class="tile"><div class="ico">🔎</div><h3>Verify</h3><p>Check identities using trusted university channels.</p></div><div class="tile"><div class="ico">🛡️</div><h3>Protect</h3><p>Keep personal information and accounts secure.</p></div><div class="tile"><div class="ico">📢</div><h3>Report</h3><p>Tell your official university IT or security team.</p></div></div>
+<p style="color:#75ceff;font-weight:bold">Your awareness is your first line of defence.</p>
+</section>
+<footer>MCD1740 · Cyber Safety Campaign · Social Engineering Awareness · Fictional educational content</footer>
+</main>
+<script>
+const stages=[
+{title:'Stage 1 — What is Social Engineering?',desc:'The human side of cybersecurity.',body:`<div class="tiles"><div class="tile"><div class="ico">👤</div><h3>People</h3><p>Criminals exploit human behaviour and trust.</p></div><div class="tile"><div class="ico">🔐</div><h3>Information</h3><p>They may seek confidential information or access.</p></div><div class="tile"><div class="ico">🏫</div><h3>Institutions</h3><p>Universities and colleges can also be affected.</p></div><div class="tile"><div class="ico">🛡️</div><h3>Protection</h3><p>Awareness and verification reduce risk.</p></div></div><div class="callout"><h3>What is happening?</h3><p>Social engineering is a form of cybercrime in which criminals manipulate people into revealing confidential information, performing unsafe actions or giving unauthorised access to systems. Rather than targeting only technology, it exploits human behaviour and psychological vulnerabilities.</p></div>`},
+{title:'Stage 2 — How Human Factors Are Exploited',desc:'Criminals may take advantage of normal human reactions to influence decisions.',body:`<div class="tiles"><div class="tile"><div class="ico">🤝</div><h3>Trust</h3><p>People may trust a communication that appears to come from a familiar institution.</p></div><div class="tile"><div class="ico">😟</div><h3>Fear</h3><p>Threatening consequences can make someone anxious and less likely to think carefully.</p></div><div class="tile"><div class="ico">🏛️</div><h3>Authority</h3><p>People may feel pressure when a request appears to come from an official department.</p></div><div class="tile"><div class="ico">⏰</div><h3>Urgency</h3><p>Artificial deadlines can discourage people from checking a request.</p></div></div><div class="callout"><h3>What is the key lesson?</h3><p>When people feel rushed, frightened or overly confident in a sender's identity, they may make decisions before verifying the situation. Pause and check independently.</p></div>`},
+{title:'Stage 3 — Fictional Student Support Scenario',desc:'A safe classroom example involving an unverified university account notification.',body:`<div class="callout"><span class="tag" style="color:#8ed4ff">FICTIONAL TRAINING EXAMPLE</span><h3 style="margin-top:12px">Student Support Notification — Unverified</h3><p>Imagine you receive a notification that claims there is an administrative issue with your university account. It creates pressure to take immediate action to avoid losing access.</p><p><b style="color:#fff">Training clues:</b> the sender has not been verified; the message creates urgency; the claim cannot be independently confirmed from the notification itself.</p><p style="font-size:12px">This is a fictional description, not a real university message or a template to send.</p></div><h3 style="margin-top:18px">What would you do?</h3><div id="scenario"><button class="choice" data-a="0">A. Follow the notification immediately because it mentions my student account.</button><button class="choice" data-a="1">B. Pause, avoid interacting with it and contact university support using official details.</button><button class="choice" data-a="2">C. Forward it to classmates and ask them to follow the same instructions.</button></div><div id="scenarioFeedback" aria-live="polite"></div><div class="callout"><h3>Safe response</h3><p>Use the official student portal or independently obtained university contact details. Do not rely on links or contact details contained only in an unverified message.</p></div>`},
+{title:'Stage 4 — Seven Warning Signs',desc:'Recognise these indicators before trusting an unexpected communication.',body:`<div class="warnlist"><div class="warn"><b>01 · Unexpected requests</b><p>Unsolicited messages asking for sensitive information or unusual actions.</p></div><div class="warn"><b>02 · Unusual urgency</b><p>Pressure to respond immediately without time to verify.</p></div><div class="warn"><b>03 · Unverified sender</b><p>The identity or communication channel cannot be confirmed.</p></div><div class="warn"><b>04 · Confidential data requests</b><p>Requests for passwords, verification codes or private details.</p></div><div class="warn"><b>05 · Emotional pressure</b><p>Fear, threats, excitement or sympathy used to influence decisions.</p></div><div class="warn"><b>06 · Unexpected links or files</b><p>Attachments or links that have not been verified as safe.</p></div><div class="warn"><b>07 · Unusual procedures</b><p>Requests that do not match normal university processes.</p></div></div>`},
+{title:'Stage 5 — Impacts and Consequences',desc:'Social engineering can affect students, staff and entire organisations.',body:`<div class="tiles"><div class="tile"><div class="ico">🎓</div><h3>Individuals</h3><p>Account compromise, privacy violations, financial loss and disruption to study.</p></div><div class="tile"><div class="ico">🏢</div><h3>Organisations</h3><p>Data breaches, service disruption, investigation costs and reduced public trust.</p></div><div class="tile"><div class="ico">💳</div><h3>Financial</h3><p>Unauthorised transactions, fraud and account recovery costs.</p></div><div class="tile"><div class="ico">🪪</div><h3>Identity</h3><p>Personal information may be misused for impersonation or identity fraud.</p></div></div><div class="callout"><h3>Other possible consequences</h3><p><b style="color:#75ceff">Privacy:</b> exposure of personal details, private communications and academic information.</p><p><b style="color:#75ceff">Reputation:</b> damage to the credibility of affected individuals and educational institutions.</p></div>`}
+];
+let current=0;const content=document.getElementById('stageContent'),tabs=[...document.querySelectorAll('.tab')];
+function showStage(){const s=stages[current];content.innerHTML=`<div style="font-size:11px;letter-spacing:1.5px;color:#65c5ff;font-weight:bold">LEARNING STAGE ${current+1} OF 5</div><h2 style="margin-top:8px">${s.title}</h2><p class="stage-desc">${s.desc}</p>${s.body}`;tabs.forEach((t,i)=>t.classList.toggle('active',i===current));document.getElementById('prev').disabled=current===0;document.getElementById('prev').style.opacity=current===0?.45:1;document.getElementById('next').textContent=current===4?'Review Knowledge Check ↓':'Next Stage →';document.getElementById('progressLabel').textContent=(current+1)+' / 5';document.getElementById('barFill').style.width=((current+1)*20)+'%';document.querySelectorAll('[data-a]').forEach(b=>b.addEventListener('click',()=>{const ok=b.dataset.a==='1';document.querySelectorAll('[data-a]').forEach(x=>x.style.borderColor='#35405a');b.style.borderColor=ok?'#10d6a0':'#d47765';const f=document.getElementById('scenarioFeedback');f.className='feedback'+(ok?'':' bad');f.textContent=ok?'Correct. Independent verification is the safest response. Avoid interacting with the unverified notification and contact university support through official channels.':'Not the safest response. Pause and verify the situation using official university channels.';}));}
+tabs.forEach(t=>t.addEventListener('click',()=>{current=Number(t.dataset.stage);showStage()}));document.getElementById('prev').addEventListener('click',()=>{if(current>0){current--;showStage()}});document.getElementById('next').addEventListener('click',()=>{if(current<4){current++;showStage()}else document.getElementById('quiz').scrollIntoView({behavior:'smooth'})});showStage();
+const qs=[
+['What is the main purpose of social engineering?',['Improve computer performance','Manipulate people into revealing information or taking unsafe actions','Install software updates','Improve internet speed'],1,'Social engineering targets human behaviour to obtain information, influence actions or gain unauthorised access.'],
+['Which human reactions may criminals exploit?',['Trust and fear','Only technical knowledge','Internet speed','Screen brightness'],0,'Trust, fear, authority and urgency can influence decisions and make people less likely to verify requests.'],
+['You receive an unexpected message about your student account. What should you do?',['Immediately follow its instructions','Forward it to everyone','Verify the situation using official university channels','Share your password with the sender'],2,'Independent verification using official contact details or the student portal is the safest response.'],
+['Which is a possible consequence of social engineering?',['Improved account security','Unauthorised access and identity fraud','Faster internet connection','Automatic data protection'],1,'Social engineering can result in financial loss, privacy breaches, identity misuse and reputational damage.'],
+['Which action helps protect university accounts?',['Reuse the same password everywhere','Share authentication codes','Ignore suspicious activity','Use MFA and report suspicious messages'],3,'MFA adds another layer of protection, and reporting suspicious activity helps the university respond.']
+];let qi=0,score=0,answered=false;const $=id=>document.getElementById(id);
+function renderQ(){answered=false;const q=qs[qi];$('qCount').textContent=`QUESTION ${qi+1} OF 5`;$('qScore').textContent=`SCORE: ${score} / 5`;$('qProgress').style.width=(qi/5*100)+'%';$('qQuestion').textContent=q[0];$('qOptions').innerHTML='';$('qFeedback').innerHTML='';$('qNext').disabled=true;$('qNext').style.opacity=.45;q[1].forEach((a,i)=>{const b=document.createElement('button');b.className='choice';b.textContent=String.fromCharCode(65+i)+'. '+a;b.addEventListener('click',()=>{if(answered)return;answered=true;const ok=i===q[2];if(ok)score++;$('qScore').textContent=`SCORE: ${score} / 5`;[...$('qOptions').children].forEach((x,j)=>{x.disabled=true;if(j===q[2])x.style.borderColor='#10d6a0';else if(j===i)x.style.borderColor='#d47765'});const f=document.createElement('div');f.className='feedback'+(ok?'':' bad');f.textContent=(ok?'Correct! ':'Not quite. ')+q[3];$('qFeedback').appendChild(f);$('qNext').disabled=false;$('qNext').style.opacity=1});$('qOptions').appendChild(b)})}
+$('qNext').addEventListener('click',()=>{if(!answered)return;if(qi<4){qi++;renderQ()}else{$('qProgress').style.width='100%';$('qQuestion').hidden=true;$('qOptions').hidden=true;$('qFeedback').hidden=true;$('qNext').hidden=true;$('qDone').hidden=false;$('qFinal').textContent=score+' / 5';$('qMessage').textContent=score===5?'Excellent work! You have a strong understanding of social engineering awareness.':score>=3?'Good effort. Review the explanations to strengthen your awareness.':'Keep learning. Review the warning signs and safety habits, then try again.'}});
+$('qAgain').addEventListener('click',()=>{qi=0;score=0;$('qQuestion').hidden=false;$('qOptions').hidden=false;$('qFeedback').hidden=false;$('qNext').hidden=false;$('qDone').hidden=true;renderQ()});renderQ();
+</script></body></html>
